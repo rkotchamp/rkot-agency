@@ -1,0 +1,378 @@
+/* Uses the site's existing tokens from index.css only */
+
+.chatPhone {
+  position: relative;
+  text-align: left;
+  perspective: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chatPhone_device {
+  position: relative;
+  /* scale with screen height so the whole phone fits in the first screen */
+  height: clamp(420px, calc(100vh - 230px), 560px);
+  aspect-ratio: 290 / 560;
+  width: auto;
+  padding: 14px;
+  border-radius: 46px;
+  background-color: var(--body-color);
+  transform: rotateY(-16deg) rotateX(6deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+    18px 24px 0 -6px var(--focus-color);
+}
+
+.chatPhone_screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  background-color: var(--primary-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Status bar */
+.chatPhone_statusBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 22px 0 26px;
+  font-family: var(--primary-font-family);
+  color: var(--body-color);
+}
+
+.chatPhone_clock {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chatPhone_island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32%;
+  height: 22px;
+  border-radius: 20px;
+  background-color: var(--body-color);
+}
+
+.chatPhone_sysIcons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  fill: var(--body-color);
+}
+
+.chatPhone_battery {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border: 1.2px solid var(--body-color);
+  border-radius: 3px;
+  padding: 1px;
+  opacity: 0.9;
+}
+
+.chatPhone_battery::after {
+  content: "";
+  position: absolute;
+  right: -3.5px;
+  top: 3px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background-color: var(--body-color);
+}
+
+.chatPhone_battery span {
+  display: block;
+  width: 80%;
+  height: 100%;
+  border-radius: 1.5px;
+  background-color: var(--body-color);
+}
+
+/* Chat app header */
+.chatPhone_header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 10px 12px;
+  background-color: var(--primary-color);
+  border-bottom: 1px solid var(--dark-primary-color);
+  box-shadow: 0 6px 12px -10px rgba(49, 54, 56, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+.chatPhone_back {
+  flex-shrink: 0;
+  stroke: var(--p-accent-color);
+}
+
+.chatPhone_avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.chatPhone_avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.chatPhone_online {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #3ccf7a;
+  border: 2px solid var(--primary-color);
+}
+
+.chatPhone_who {
+  flex: 1;
+  min-width: 0;
+}
+
+.chatPhone_name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--secondary-font-family);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.15;
+  color: var(--body-color);
+  white-space: nowrap;
+}
+
+.chatPhone_verified {
+  flex-shrink: 0;
+  fill: var(--focus-color);
+  stroke: var(--second-primary-color);
+}
+
+.chatPhone_sub {
+  font-family: var(--primary-font-family);
+  font-size: 11px;
+  color: #2fa864;
+  font-weight: 500;
+}
+
+.chatPhone_call {
+  flex-shrink: 0;
+  fill: var(--p-accent-color);
+}
+
+/* Chips at the top of the conversation */
+.chatPhone_dayChip,
+.chatPhone_infoChip {
+  align-self: center;
+  font-family: var(--primary-font-family);
+  font-size: 10.5px;
+  border-radius: 8px;
+  padding: 4px 10px;
+  text-align: center;
+}
+
+.chatPhone_dayChip {
+  background-color: var(--dark-primary-color);
+  color: var(--body-color);
+  font-weight: 600;
+}
+
+.chatPhone_infoChip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--second-primary-color);
+  color: var(--body-color);
+  border: 1px solid var(--dark-primary-color);
+}
+
+.chatPhone_infoChip svg {
+  flex-shrink: 0;
+  stroke: var(--focus-color);
+}
+
+.chatPhone_body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* newest message stays at the bottom, like a real chat */
+  gap: 10px;
+  padding: 16px 14px 64px; /* bottom space for the "Site back online" pill */
+}
+
+.chatPhone_item {
+  display: flex;
+}
+
+.chatPhone_item.is-me {
+  justify-content: flex-end;
+}
+
+.chatPhone_bubble {
+  max-width: 80%;
+  padding: 9px 12px 6px;
+  border-radius: 16px;
+  font-family: var(--primary-font-family);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.chatPhone_bubble time {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  opacity: 0.75;
+  text-align: right;
+}
+
+.is-me .chatPhone_bubble {
+  background-color: var(--focus-color);
+  color: var(--second-primary-color);
+  border-bottom-right-radius: 4px;
+}
+
+.is-rkot .chatPhone_bubble {
+  background-color: var(--p-accent-color);
+  color: var(--primary-color);
+  border-bottom-left-radius: 4px;
+}
+
+.chatPhone_typing {
+  display: flex;
+  gap: 5px;
+  padding: 12px 14px;
+}
+
+.chatPhone_typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  opacity: 0.85;
+}
+
+.chatPhone_status {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 8px 16px;
+  border-radius: var(--medium-button-radius);
+  background-color: var(--body-color);
+  color: var(--primary-color);
+  font-family: var(--secondary-font-family);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.chatPhone_dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #3ccf7a;
+  box-shadow: 0 0 0 3px rgba(60, 207, 122, 0.25);
+}
+
+.chatPhone_shadow {
+  width: 200px;
+  height: 18px;
+  margin-top: 18px;
+  border-radius: 50%;
+  background-color: var(--body-color);
+  opacity: 0.12;
+  filter: blur(6px);
+}
+
+/* Tablet */
+@media only screen and (min-width: 601px) and (max-width: 1024px) {
+  .chatPhone_device {
+    height: clamp(380px, calc(100vh - 260px), 460px);
+  }
+}
+
+/* Mobile */
+@media only screen and (max-width: 600px) {
+  .chatPhone_device {
+    height: 440px;
+    padding: 11px;
+    border-radius: 38px;
+    transform: rotateY(-10deg) rotateX(4deg);
+  }
+
+  .chatPhone_screen {
+    border-radius: 28px;
+  }
+
+  .chatPhone_statusBar {
+    height: 34px;
+    padding: 0 16px 0 20px;
+  }
+
+  .chatPhone_island {
+    top: 8px;
+    height: 18px;
+  }
+
+  .chatPhone_clock {
+    font-size: 11px;
+  }
+
+  .chatPhone_sysIcons svg {
+    width: 13px;
+  }
+
+  .chatPhone_battery {
+    width: 18px;
+    height: 9px;
+  }
+
+  .chatPhone_header {
+    gap: 7px;
+    padding: 4px 10px 8px;
+  }
+
+  .chatPhone_avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .chatPhone_name {
+    font-size: 13px;
+  }
+
+  .chatPhone_dayChip,
+  .chatPhone_infoChip {
+    font-size: 9.5px;
+  }
+
+  .chatPhone_bubble {
+    font-size: 12px;
+  }
+}

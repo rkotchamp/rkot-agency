@@ -11,6 +11,10 @@
     {
       "ServiceName": "Digital Services",
       "icon": "/images2/digital.png"
+    },
+    {
+      "ServiceName": "IT Support & Website Care",
+      "icon": "/images2/itSupport.png"
     }
   ]
 }

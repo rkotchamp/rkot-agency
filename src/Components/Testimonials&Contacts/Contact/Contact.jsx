@@ -50,10 +50,8 @@ function Contact() {
         if (
           name === "FirstName" ||
           name === "Surname" ||
-          name === "CompanyName" ||
           name === "Email" ||
-          name === "PhoneNumber" ||
-          name === "Country"
+          name === "PhoneNumber"
         ) {
           setErrorHandler("");
         }
@@ -110,11 +108,6 @@ function Contact() {
             "Who’s the mysterious stranger? We need your last name to proceed."
           );
           return prev;
-        } else if (formData.CompanyName === "") {
-          setErrorHandler(
-            "Every hero has a guild! Reveal your company name to continue."
-          );
-          return prev;
         } else if (formData.Email === "") {
           setErrorHandler(
             "Don’t leave us in the dark! Tell us your email to keep the magic flowing."
@@ -125,18 +118,13 @@ function Contact() {
             "A phone number is essential! We need to contact you—what's your number?"
           );
           return prev;
-        } else if (formData.Country === "") {
-          setErrorHandler(
-            "Every wizard needs a home base! What country do you hail from?"
-          );
-          return prev;
         }
 
         setErrorHandler("");
       } else if (prev === 1) {
         if (formData.Services.length === 0) {
           setErrorHandler(
-            "No services selected? We need to know what you seek help with!"
+            "No services selected? We need to know what you need support with!"
           );
           return prev;
         }
@@ -161,11 +149,11 @@ function Contact() {
     const data = new FormData();
     data.append("FirstName", formData.FirstName);
     data.append("Surname", formData.Surname);
-    data.append("CompanyName", formData.CompanyName);
+    data.append("CompanyName", ""); // field removed; kept so Sheet columns stay aligned
     data.append("Email", formData.Email);
     data.append("PhoneNumber", formData.PhoneNumber);
-    data.append("Budget", formData.Budget);
-    data.append("Country", formData.Country);
+    data.append("Budget", ""); // field removed
+    data.append("Country", ""); // field removed
     data.append("Services", formData.Services.join(", "));
     data.append("ProjectDescription", formData.ProjectDescription);
     data.append("AboutProject", formData.AboutProject);
@@ -275,22 +263,6 @@ function Contact() {
               <input
                 type="text"
                 className="input"
-                placeholder="COMPANY NAME"
-                name="CompanyName"
-                value={formData.CompanyName}
-                onChange={handleFormChange}
-              />
-              <input
-                type="text"
-                className="input"
-                placeholder="COUNTRY"
-                name="Country"
-                value={formData.Country}
-                onChange={handleFormChange}
-              />
-              <input
-                type="text"
-                className="input"
                 placeholder="PHONE NUMBER"
                 name="PhoneNumber"
                 value={formData.PhoneNumber}
@@ -304,21 +276,16 @@ function Contact() {
                 value={formData.Email}
                 onChange={handleFormChange}
               />
-              <input
-                type="text"
-                className="input"
-                placeholder="YOUR BUDGET RANGE"
-                name="Budget"
-                value={formData.Budget}
-                onChange={handleFormChange}
-              />
             </div>
           )}
 
           {/* services */}
           {activeTab === 1 && (
             <div className="contactService">
-              <h2>Which areas of your project need expert attention?</h2>
+              <h2>What do you need support with?</h2>
+              <p className="serviceSubheading">
+                Click the boxes that apply. You can pick more than one.
+              </p>
               <div className="chooseService">
                 {Services.map((service, indx) => {
                   return (

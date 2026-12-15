@@ -4,12 +4,12 @@ function Privacy() {
   return (
     <div className="privacy">
       <h1>Privacy Policy</h1>
-      <p>Effective Date: 11th December, 2024</p>
+      <p>Last Updated: 11th December, 2024</p>
 
       <h3 className="private-subheads">Legal Information</h3>
       <p>
-        This website is operated under the trade name <strong>Rkot Designs</strong>.
-        The legal entity behind this business is{" "}
+        This website is operated under the trade name{" "}
+        <strong>Rkot Designs</strong>. The legal entity behind this business is{" "}
         <strong>OMAANO TETTEH REUBEN PERSOANĂ FIZICĂ AUTORIZATĂ</strong>, a
         legally registered sole trader (Persoană Fizică Autorizată) in Romania.
         Any reference to "Rkot Designs", "we", "us", or "our" throughout this

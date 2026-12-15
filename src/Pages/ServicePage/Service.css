@@ -199,3 +199,10 @@
     text-align: center;
   }
 }
+
+.serviceInlineLink {
+  color: var(--focus-color);
+  border-bottom: 2px solid var(--focus-color);
+  text-decoration: none;
+  text-transform: uppercase;
+}

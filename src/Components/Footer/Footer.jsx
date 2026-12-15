@@ -25,6 +25,9 @@ function Footer() {
           <Link to="/services">
             <li>Our Services</li>
           </Link>
+          <Link to="/it-support">
+            <li>IT Support</li>
+          </Link>
           <Link to="/about-us">
             <li>About Us</li>
           </Link>

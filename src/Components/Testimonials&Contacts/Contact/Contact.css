@@ -155,11 +155,22 @@
   color: var(--body-color);
 }
 
+.contactService .serviceSubheading {
+  width: 430px;
+  margin: -35px 0 24px -120px;
+  font-family: var(--secondary-font-family);
+  font-size: var(--small-subHeading-font-size);
+  color: var(--focus-color);
+}
+
 .contactService .chooseService {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 38px;
+  flex-wrap: wrap;
+  max-width: 360px; /* two options per row: 2 x 159px + gap */
+  margin: 0 auto;
   /* background-color: blueviolet; */
 }
 
@@ -336,6 +347,13 @@
   .contactService textarea {
     width: 300px;
   }
+  .contactService .serviceSubheading {
+    width: 100%;
+    margin: -25px 0 10px 0;
+    text-align: center;
+    font-size: var(--mobile-body-font-size);
+  }
+
   .contactService h2 {
     margin-left: 0;
     font-size: 20px;
@@ -352,10 +370,23 @@
     /* background-color: red; */
   }
 
+  .contactService {
+    padding: 40px 20px;
+  }
+
+  .contactService h2 {
+    height: auto;
+  }
+
+  .contactService .serviceSubheading {
+    margin: 8px 0 16px 0;
+    text-align: left;
+  }
+
   .contactService .chooseService {
-    padding: 30px;
-    width: 350px;
-    height: 150px;
+    padding: 20px 0;
+    width: 260px;
+    height: auto;
     gap: 10px;
   }
   .chooseService .serviceContainer {

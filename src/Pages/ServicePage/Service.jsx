@@ -1,4 +1,5 @@
 import { useContext, useEffect } from "react";
+import { Link } from "react-router-dom";
 import NavShowContext from "../../context/NavShowContext";
 import NavBar from "../../Components/NavBar/NavBar";
 import agencyImage from "../../assets/Images/serveimage.png";
@@ -66,8 +67,13 @@ function Service() {
               </div>
               <div className="maintenace agencyIcons">
                 <img src={maintenance} alt="site maintenance and updates" />
-                <h4>Maintenance & Updates</h4>
-                <p>We assist in maintaining and keep your sites up to date.</p>
+                <h4>Website Care & IT Support</h4>
+                <p>
+                  We keep your website and everyday tech running.{" "}
+                  <Link to="/it-support" className="serviceInlineLink">
+                    See plans
+                  </Link>
+                </p>
               </div>
             </div>
           </div>
