@@ -1,146 +1,95 @@
+/* Share + free consultation block on blog articles.
+   Fills whatever width its column gives it (sidebar on desktop,
+   full width under the article on tablet and phone). */
+
 .social_blog_container {
-  width: 630px;
-  height: 785px;
-  background-color: var(--primary-color);
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
+  gap: clamp(24px, 3vw, 36px);
+  padding: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 24px);
+  background-color: var(--primary-color);
 }
+
+.shareAndSocial {
+  text-align: center;
+}
+
 .social_blog_container .share_text {
+  margin-bottom: 14px;
   font-family: var(--secondary-font-family);
-  font-size: var(--mid-text-font-size);
+  font-size: clamp(20px, 16px + 0.8vw, 28px);
   color: var(--body-color);
-  margin-bottom: 10px;
+}
+
+.socialIcons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.socialIcons a {
+  display: inline-flex;
 }
 
 .socialIcons .socIcons {
-  font-size: var(--mid-text-font-size);
+  font-size: clamp(24px, 20px + 0.6vw, 30px);
   color: var(--focus-color);
-  margin-right: 20px;
   cursor: pointer;
 }
 
 .callToActionSpace {
-  width: 414px;
-  height: 471px;
-  background-color: var(--primary-color);
-  border: 10px solid var(--focus-color);
+  width: 100%;
+  max-width: 420px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 50px;
-}
-
-.callToActionSpace .question {
-  font-family: var(--secondary-font-family);
-  font-size: var(--mid-text-font-size);
-  color: var(--body-color);
-  margin-bottom: 20px;
-}
-.callToActionSpace .call_description {
-  width: 335px;
-  height: 104px;
-  font-family: "Raleway";
-  text-transform: lowercase;
-  text-align: center;
-}
-.blog_btn {
-  background-color: var(--light-focus-color);
-  color: var(--primary-color);
-  width: 196px;
-  height: 71px;
-  border-radius: 50px;
-  border: none;
-  font-family: var(--secondary-font-family);
-  text-transform: capitalize;
-  font-size: var(--body-font-size);
-  cursor: pointer;
-}
-
-.blog_btn:hover {
-  background-color: rgb(247, 174, 174);
+  gap: clamp(20px, 3vw, 32px);
+  padding: clamp(28px, 4vw, 48px) clamp(18px, 3vw, 32px);
+  border: clamp(5px, 0.8vw, 10px) solid var(--focus-color);
+  background-color: var(--primary-color);
 }
 
 .questAndDescription {
   display: flex;
   flex-direction: column;
-  /* justify-content: center; */
   align-items: center;
+  text-align: center;
 }
 
-/* Tablet */
-@media only screen and (min-width: 601px) and (max-width: 1024px) {
-  .social_blog_container {
-    height: 300px;
-    width: 700px;
-    display: flex;
-    /* flex-direction: initial; */
-  }
-  .social_blog_container .share_text {
-    font-family: var(--secondary-font-family);
-    font-size: var(--body-font-size);
-  }
-
-  .socialIcons .socIcons {
-    font-size: var(--body-font-size);
-  }
-  .callToActionSpace {
-    height: 200px;
-    width: 600px;
-    border: 6px solid var(--light-focus-color);
-    flex-direction: initial;
-    gap: 20px;
-  }
-  .blog_btn {
-    width: 150px;
-    height: 50px;
-    border-radius: 30px;
-    font-size: 16px;
-  }
+.callToActionSpace .question {
+  margin-bottom: 14px;
+  font-family: var(--secondary-font-family);
+  font-size: clamp(20px, 16px + 0.8vw, 28px);
+  line-height: 1.2;
+  color: var(--body-color);
 }
 
-/* Mobile Phone */
-@media only screen and (max-width: 600px) {
-  .social_blog_container {
-    height: 300px;
-    width: 400px;
-    display: flex;
-    /* flex-direction: initial; */
-  }
-  .social_blog_container .share_text {
-    font-family: var(--secondary-font-family);
-    font-size: var(--body-font-size);
-  }
+.callToActionSpace .call_description {
+  max-width: 335px;
+  font-family: "Raleway";
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: center;
+}
 
-  .socialIcons .socIcons {
-    font-size: var(--body-font-size);
-  }
-  .callToActionSpace {
-    height: 200px;
-    width: 350px;
-    border: 4px solid var(--light-focus-color);
-    flex-direction: column;
+.blog_btn {
+  min-width: 196px;
+  height: clamp(52px, 4vw + 30px, 64px);
+  padding: 0 32px;
+  border: none;
+  border-radius: 50px;
+  background-color: var(--light-focus-color);
+  color: var(--primary-color);
+  font-family: var(--secondary-font-family);
+  font-size: clamp(16px, 15px + 0.3vw, 20px);
+  text-transform: capitalize;
+  cursor: pointer;
+}
 
-    gap: 10px;
-    padding: 10px auto;
-  }
-  .blog_btn {
-    width: 150px;
-    height: 50px;
-    border-radius: 30px;
-    font-size: 16px;
-  }
-  .callToActionSpace .question {
-    font-size: 20px;
-    margin-bottom: 10px;
-  }
-  .callToActionSpace .call_description {
-    font-size: 15px;
-    padding: 5px;
-    width: auto;
-    height: auto;
-  }
+.blog_btn:hover {
+  background-color: rgb(247, 174, 174);
 }

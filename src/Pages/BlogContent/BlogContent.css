@@ -1,6 +1,20 @@
+/* Blog article page
+   Banner, article and related posts share one content width so they line up.
+   Desktop: article on the left, share + consultation box sticky on the right.
+   Tablet and phone: the article comes first, then share + consultation. */
+
+.control_content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Banner */
 .blog_content_banner {
-  width: 70%;
-  height: 311px;
+  width: min(1240px, 90%);
+  height: clamp(200px, 30vw, 380px);
+  margin-top: 20px;
   background-color: var(--dark-primary-color);
 }
 
@@ -10,89 +24,112 @@
   object-fit: cover;
 }
 
+/* Article + sidebar */
 .text_content_and_socials {
+  width: min(1240px, 90%);
   display: flex;
   justify-content: space-between;
-  gap: 50px;
-  position: relative;
-  margin-bottom: 200px;
+  align-items: flex-start;
+  gap: clamp(32px, 4vw, 64px);
+  margin-bottom: clamp(80px, 10vw, 160px);
 }
 
 .text_content_and_socials .text_content {
-  width: 622px;
-  height: auto;
-}
-.text_content_and_socials .text_content .titles {
-  width: 622px;
-  height: 160px;
-  margin-bottom: 100px;
-  margin-top: 40px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 720px; /* comfortable reading line length */
 }
 
-.titles h3 {
-  width: 650px;
-  height: auto;
-  /* background-color: red; */
-  font-family: var(--secondary-font-family);
-  font-size: var(--hero-text-font-size);
-  color: var(--body-color);
-  font-weight: 500;
+.text_content_and_socials .text_content .titles {
+  margin: clamp(28px, 4vw, 48px) 0 clamp(24px, 4vw, 56px);
 }
 
 .titles p {
+  margin-bottom: 12px;
   font-family: var(--primary-font-family);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--focus-color);
 }
-.text_content_and_socials .text_content .textBlog p {
-  width: 622px;
-  height: auto;
-  text-align: left;
+
+.titles h3 {
+  font-family: var(--secondary-font-family);
+  font-size: clamp(28px, 18px + 2.2vw, 50px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--body-color);
+  text-wrap: balance;
+}
+
+/* Article body */
+.textBlog {
   font-family: "Raleway";
-  font-size: 16px;
-}
-
-.socialStyleController {
-  margin-top: -60px;
-  position: sticky;
-  top: 20px;
-  align-self: flex-start;
-}
-
-.control_content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  color: var(--body-color);
 }
 
 .textBlog p {
-  font-size: 20px !important;
-  line-height: 35px;
+  margin-bottom: 1.1em;
+  font-family: "Raleway";
+  font-size: clamp(17px, 15px + 0.4vw, 20px);
+  line-height: 1.75;
+  text-align: left;
+  text-wrap: pretty;
 }
 
-.relatedPosts {
-  margin-top: 40px;
-}
-.relatedPosts .posts {
-  display: flex;
-  justify-content: space-around;
-  gap: 50px;
+.textBlog ul,
+.textBlog ol {
+  margin: 0 0 1.3em;
+  padding-left: 1.4em;
+  font-size: clamp(17px, 15px + 0.4vw, 20px);
+  line-height: 1.7;
 }
 
-.relatedPosts h4 {
+.textBlog li {
+  margin-bottom: 0.35em;
+}
+
+.textBlog li::marker {
+  color: var(--focus-color);
+}
+
+.textBlog li p {
+  margin-bottom: 0;
+}
+
+.rich_headers {
+  margin: 1.6em 0 0.6em;
   font-family: var(--secondary-font-family);
-  font-size: var(--mid-text-font-size);
-  margin-bottom: 20px;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
-.controlContact {
-  margin-top: 100px;
-  z-index: 1000;
+h1.rich_headers {
+  font-size: clamp(28px, 22px + 1.4vw, 40px);
+}
+
+h2.rich_headers {
+  font-size: clamp(24px, 19px + 1.1vw, 34px);
+}
+
+h3.rich_headers {
+  font-size: clamp(21px, 17px + 0.8vw, 28px);
+}
+
+h4.rich_headers {
+  font-size: clamp(18px, 16px + 0.4vw, 22px);
+}
+
+.preserve-whitespace {
+  white-space: pre-wrap;
 }
 
 .embedded-asset {
-  width: 500px;
+  display: block;
+  width: 100%;
+  max-width: 100%;
   height: auto;
+  margin: 1.5em 0;
 }
 
 .hyperlink {
@@ -101,144 +138,70 @@
   text-decoration: none;
   cursor: pointer;
 }
+
 .hyperlink:hover {
   text-decoration: underline;
 }
-.rich_headers {
+
+/* Share + consultation sidebar */
+.socialStyleController {
+  flex: 0 0 clamp(300px, 30vw, 400px);
+  margin-top: clamp(28px, 4vw, 48px);
+  position: sticky;
+  top: 20px;
+}
+
+/* Related posts */
+.relatedPosts {
+  width: min(1240px, 90%);
+  margin-top: 40px;
+}
+
+.relatedPosts h4 {
+  margin-bottom: clamp(20px, 3vw, 32px);
   font-family: var(--secondary-font-family);
-}
-.preserve-whitespace {
-  white-space: pre-wrap;
+  font-size: clamp(22px, 18px + 1vw, 30px);
 }
 
-/* Tablet */
-@media only screen and (min-width: 601px) and (max-width: 1024px) {
+.relatedPosts .posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: clamp(28px, 3vw, 48px);
+}
+
+.relatedPosts .posts > a {
+  display: block;
+}
+
+.relatedPosts .noRelated {
+  grid-column: 1 / -1;
+  font-family: "Raleway";
+  font-size: 16px;
+  color: var(--body-color);
+  opacity: 0.8;
+}
+
+.controlContact {
+  width: 100%;
+  margin-top: clamp(60px, 8vw, 100px);
+  z-index: 1000;
+}
+
+/* Tablet and phone: article first, then share + consultation */
+@media only screen and (max-width: 1024px) {
   .text_content_and_socials {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-  .blog_content_banner {
-    width: 80%;
-  }
-  .socialStyleController {
-    margin-top: -30px;
-    position: static;
-    top: auto;
-    align-self: flex-start;
-  }
-  .relatedPosts .posts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 20px;
-  }
-  .relatedPosts {
-    width: 700px;
-  }
-}
-
-/* Mobile Phone */
-@media only screen and (max-width: 600px) {
-  .blog_content_banner {
-    width: 90%;
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .text_content_and_socials {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-  .socialStyleController {
-    margin-top: -20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: static;
-    top: auto;
-    align-items: center;
-    width: 100%;
-  }
-  .relatedPosts .posts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 20px;
-  }
   .text_content_and_socials .text_content {
+    max-width: 720px;
+  }
+
+  .socialStyleController {
+    flex: none;
     width: 100%;
-    height: auto;
-  }
-  .text_content_and_socials .text_content .titles {
-    width: 90%;
-    height: 160px;
-    margin-bottom: 30px;
-    margin-top: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .titles h3 {
-    width: 70%;
-    font-size: var(--mid-text-font-size);
-  }
-
-  .textBlog {
-    width: 100%;
-    height: auto;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-  .textBlog p {
-    width: 100% !important;
-    height: auto;
-    padding: 10px 30px;
-    text-align: center;
-  }
-  .relatedPosts {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .embedded-asset {
-    width: 70%;
-    height: auto;
-  }
-
-  .rich_headers {
-    font-size: 15px;
-    width: 60%;
-    font-family: var(--secondary-font-family);
-
-    text-align: center;
-  }
-
-  .textBlog ol {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .textBlog ol li {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-
-  .textBlog ul {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding-left: 30px;
-  }
-
-  .textBlog ul li {
-    width: 100%;
+    margin-top: 0;
+    position: static;
   }
 }

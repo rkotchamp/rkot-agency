@@ -6,13 +6,59 @@ import "./ChatPhone.css";
 // Default conversation. "me" is the customer, "rkot" is us.
 // Typing entries show the "..." bubble before the next Rkot message.
 const DEFAULT_CONVO = [
-  { type: "msg", from: "me", time: "10:02 AM", text: "Hey, our website is down 😩 Customers are calling" },
+  {
+    type: "msg", from: "me", time: "10:02 AM",
+    shot: { icon: "site", title: "This site can't be reached", detail: "yourbusiness.com took too long" },
+    text: "Our website is down 😩 Customers are calling",
+  },
   { type: "typing" },
   { type: "msg", from: "rkot", time: "10:09 AM", text: "On it 🛠️ Checking now." },
   { type: "typing" },
   { type: "msg", from: "rkot", time: "10:31 AM", text: "Fixed ✅ A plugin update failed, so we rolled it back. Your site is live again." },
   { type: "msg", from: "me", time: "10:32 AM", text: "You’re a lifesaver 🙏" },
 ];
+
+// A little drawn "photo" of a laptop showing the customer's problem.
+// shot = { icon: "printer" | "site", title, detail }
+function LaptopShot({ icon, title, detail }) {
+  return (
+    <svg className="chatPhone_shot" viewBox="0 0 200 124" role="img" aria-label={title}>
+      {/* lid + screen */}
+      <rect x="24" y="4" width="152" height="100" rx="7" style={{ fill: "var(--body-color)" }} />
+      <rect x="30" y="10" width="140" height="88" rx="3" fill="#ffffff" />
+      {/* window bar */}
+      <rect x="30" y="10" width="140" height="11" rx="3" style={{ fill: "var(--dark-primary-color)" }} />
+      <circle cx="37" cy="15.5" r="1.8" style={{ fill: "var(--focus-color)" }} />
+      <circle cx="43" cy="15.5" r="1.8" fill="#f0c24b" />
+      <circle cx="49" cy="15.5" r="1.8" fill="#3ccf7a" />
+
+      {icon === "printer" ? (
+        <g>
+          <rect x="88" y="29" width="24" height="9" rx="1.5" style={{ fill: "var(--dark-primary-color)" }} />
+          <rect x="80" y="36" width="40" height="18" rx="3.5" style={{ fill: "var(--p-accent-color)" }} />
+          <rect x="88" y="49" width="24" height="11" rx="1" fill="#ffffff" style={{ stroke: "var(--p-accent-color)" }} strokeWidth="1.6" />
+        </g>
+      ) : (
+        <g>
+          <circle cx="100" cy="43" r="14" fill="none" style={{ stroke: "var(--p-accent-color)" }} strokeWidth="2.6" />
+          <ellipse cx="100" cy="43" rx="6" ry="14" fill="none" style={{ stroke: "var(--p-accent-color)" }} strokeWidth="2" />
+          <path d="M86 43h28" style={{ stroke: "var(--p-accent-color)" }} strokeWidth="2" />
+        </g>
+      )}
+      {/* red error badge */}
+      <circle cx="116" cy="31" r="7" style={{ fill: "var(--focus-color)" }} stroke="#ffffff" strokeWidth="1.6" />
+      <path d="M116 27.5v4" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="116" cy="34.3" r="1" fill="#ffffff" />
+
+      <text x="100" y="74" textAnchor="middle" className="chatPhone_shotTitle">{title}</text>
+      <text x="100" y="86" textAnchor="middle" className="chatPhone_shotDetail">{detail}</text>
+
+      {/* base */}
+      <path d="M8 106h184l-6 9a5 5 0 0 1-4 2H18a5 5 0 0 1-4-2z" style={{ fill: "var(--body-color)" }} />
+      <rect x="86" y="106" width="28" height="3" rx="1.5" style={{ fill: "var(--dark-primary-color)" }} />
+    </svg>
+  );
+}
 
 // "10:02 AM" -> "10:02" for the status bar
 const clockTime = (t) => t.replace(/\s?[AP]M$/, "");
@@ -182,7 +228,8 @@ function ChatPhone({
                 </div>
               ) : (
                 <div className={`chatPhone_item is-${item.from}`} key={i} data-time={item.time}>
-                  <div className="chatPhone_bubble">
+                  <div className={`chatPhone_bubble${item.shot ? " has-shot" : ""}`}>
+                    {item.shot && <LaptopShot {...item.shot} />}
                     <p>{item.text}</p>
                     <time>{item.time}</time>
                   </div>

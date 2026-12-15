@@ -248,6 +248,40 @@
   text-align: right;
 }
 
+/* Photo message: picture on top, caption underneath (like WhatsApp) */
+.chatPhone_bubble.has-shot {
+  padding: 4px 4px 6px;
+  width: 74%;
+}
+
+.chatPhone_bubble.has-shot p,
+.chatPhone_bubble.has-shot time {
+  padding: 0 8px;
+}
+
+.chatPhone_shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 6px;
+  padding: 8px 6px 4px;
+  border-radius: 12px;
+  background-color: var(--second-primary-color);
+}
+
+.chatPhone_shotTitle {
+  font-family: var(--primary-font-family);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--p-accent-color);
+}
+
+.chatPhone_shotDetail {
+  font-family: var(--primary-font-family);
+  font-size: 7.5px;
+  fill: #6b6f72;
+}
+
 .is-me .chatPhone_bubble {
   background-color: var(--focus-color);
   color: var(--second-primary-color);

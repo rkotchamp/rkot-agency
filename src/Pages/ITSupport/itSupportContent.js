@@ -131,7 +131,12 @@ export const CONTENT = {
       resolvedText: "Site back online",
       label: "Example support chat: a client's website goes down and Rkot fixes it within the hour",
       convo: [
-        { type: "msg", from: "me", time: "10:02 AM", text: "Hey, our website is down 😩 Customers are calling" },
+        {
+          type: "msg", from: "me", time: "10:02 AM",
+          // drawn "photo" the customer sends of their screen
+          shot: { icon: "site", title: "This site can't be reached", detail: "yourbusiness.com took too long" },
+          text: "Our website is down 😩 Customers are calling",
+        },
         { type: "typing" },
         { type: "msg", from: "rkot", time: "10:09 AM", text: "On it 🛠️ Checking now." },
         { type: "typing" },
@@ -238,7 +243,12 @@ export const CONTENT = {
       resolvedText: "Problem solved",
       label: "Example support chat: someone's printer won't connect and Rkot fixes it remotely",
       convo: [
-        { type: "msg", from: "me", time: "10:02 AM", text: "My laptop won't connect to the printer and I need my boarding pass 😩" },
+        {
+          type: "msg", from: "me", time: "10:02 AM",
+          // drawn "photo" the customer sends of their screen
+          shot: { icon: "printer", title: "Printer offline", detail: "Check the connection and try again" },
+          text: "My laptop won't print and I need my boarding pass 😩",
+        },
         { type: "typing" },
         { type: "msg", from: "rkot", time: "10:08 AM", text: "No stress 🛠️ Sending you a secure screen-share link now." },
         { type: "typing" },

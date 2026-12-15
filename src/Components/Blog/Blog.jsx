@@ -11,8 +11,8 @@ function Blog({ posts }) {
     <>
       {posts.map((item, index) => {
         return item.fields.publish ? (
-          <Link to={`/blogs/${item.sys.id}`}>
-            <div className="blog_container" key={index}>
+          <Link to={`/blogs/${item.sys.id}`} key={item.sys.id}>
+            <div className="blog_container">
               <div className="preview_image_container">
                 <img src={item.fields.coverImage.fields.file.url} alt="" />
               </div>

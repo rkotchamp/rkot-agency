@@ -1,49 +1,70 @@
+/* Blog card (used on the blog list and in "Related Posts").
+   The card fills its grid cell, so it resizes with the screen. */
+
 .blog_container {
-  /* width: 100%; */
-  width: 305px;
-  height: 430px;
-  /* background-color: blue; */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .blog_container .preview_image_container {
   width: 100%;
-  height: 262px;
+  aspect-ratio: 305 / 262;
+  margin-bottom: 18px;
+  overflow: hidden;
   background-color: var(--dark-primary-color);
-  margin-bottom: 20px;
 }
+
 .preview_image_container img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
-.blog_container h3 {
-  width: 100%;
-  height: auto;
-  font-family: var(--secondary-font-family);
-  text-transform: capitalize;
+
+.blog_container:hover .preview_image_container img {
+  transform: scale(1.04);
 }
+
 .text_container {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 0 10px;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 4px;
   font-family: var(--primary-font-family);
 }
+
+.blog_container h3 {
+  margin-bottom: 8px;
+  font-family: var(--secondary-font-family);
+  font-size: clamp(18px, 16px + 0.4vw, 22px);
+  line-height: 1.25;
+  text-transform: capitalize;
+  text-wrap: balance;
+}
+
+.title_and_summary p {
+  font-family: "Raleway";
+  font-size: 16px;
+  line-height: 1.5;
+  /* keep cards even: show at most 3 lines of the summary */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .text_container .topic {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--focus-color);
 }
 
 a {
   text-decoration: none;
   color: var(--body-color);
-}
-
-.title_and_summary p {
-  font-family: "Raleway";
-}
-
-@media only screen and (min-width: 601px) and (max-width: 1024px) {
-}
-
-@media only screen and (max-width: 600px) {
 }

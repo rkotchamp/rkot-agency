@@ -79,6 +79,20 @@ function ITSupport() {
               See plans
             </a>
           </div>
+          {/* Direct contact: big, tappable, for people who'd rather call than fill a form */}
+          <div className="its_contact">
+            <span className="its_contact_label">Prefer to talk to a person?</span>
+            <div className="its_contact_links">
+              <a href="tel:+40756432854" className="its_contact_link is-phone">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+                </svg>
+                <span>
+                  Call us <strong>+40 756 432 854</strong>
+                </span>
+              </a>
+            </div>
+          </div>
           <p className="its_micro">No contract. Cancel anytime.</p>
         </div>
         <div className="its_hero_image">
@@ -170,7 +184,11 @@ function ITSupport() {
                   <tr key={label}>
                     <td className="its_row_label">{label}</td>
                     {cells.map((cell, i) => (
-                      <td key={i} className={i === cells.length - 1 ? "its_us" : ""}>
+                      <td
+                        key={i}
+                        className={i === cells.length - 1 ? "its_us" : ""}
+                        data-label={c.compare.columns[i]}
+                      >
                         {cell}
                       </td>
                     ))}
@@ -204,7 +222,7 @@ function ITSupport() {
               </button>
             </div>
           </div>
-          <div className="its_plans">
+          <div className={`its_plans${c.plans.length > 2 ? " has-3" : ""}`}>
             {c.plans.map((plan) => (
               <div
                 className={`its_plan ${plan.popular ? "its_popular" : ""}`}

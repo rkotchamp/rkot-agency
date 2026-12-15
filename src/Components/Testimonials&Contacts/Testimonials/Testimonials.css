@@ -44,7 +44,9 @@
     /* background-color: red; */
   }
   .testimonials__container h2 {
-    height: 80px;
+    height: auto;
+    min-height: 80px;
+    max-width: 100%; /* was overflowing small phones (370px fixed width) */
   }
 
   .testimonials__container .message {

@@ -124,12 +124,12 @@ function BlogContent() {
         )}
 
         <div className="relatedPosts">
-          <h4>Related Posts :</h4>
+          <h4>Related Posts</h4>
           <div className="posts">
             {relatedPosts.length > 0 ? (
               <Blog posts={relatedPosts} />
             ) : (
-              <p>No Related Post</p>
+              <p className="noRelated">More posts on this topic are coming soon.</p>
             )}
           </div>
         </div>
