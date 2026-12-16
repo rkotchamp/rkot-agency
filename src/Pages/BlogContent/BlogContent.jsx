@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { Fragment, useContext } from "react";
 import { useParams } from "react-router-dom";
 import NavBar from "../../Components/NavBar/NavBar";
 import NavShowContext from "../../context/NavShowContext";
@@ -11,7 +11,7 @@ import BlogContext from "../../context/BlogContext";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS, MARKS, INLINES } from "@contentful/rich-text-types";
 import SEO from "../../Components/SEO/SEO";
-import CopyPopUp from "../../Components/CopyPopUp/CopyPopUp";
+import AdSenseAd from "../../Components/AdSenseAd/AdSenseAd";
 // import { Helmet } from "react-helmet";
 
 import "./BlogContent.css";
@@ -28,6 +28,9 @@ function BlogContent() {
   const relatedPosts = realBlog.filter(
     (item) => item.fields.domain === currentDomain && item.sys.id !== id
   );
+  const articleDocument = blogDetails[0]?.fields?.content;
+  const articleBlocks = articleDocument?.content ?? [];
+  const adInsertAfter = Math.max(1, Math.ceil(articleBlocks.length / 2));
 
   const RICHTEXT_OPTION = {
     preserveWhitespace: true,
@@ -103,10 +106,15 @@ function BlogContent() {
                   <h3>{blogDetails[0]?.fields?.title}</h3>
                 </div>
                 <div className="textBlog">
-                  {documentToReactComponents(
-                    blogDetails[0]?.fields?.content,
-                    RICHTEXT_OPTION
-                  )}
+                  {articleBlocks.map((node, index) => (
+                    <Fragment key={`${node.nodeType}-${index}`}>
+                      {documentToReactComponents(
+                        { ...articleDocument, content: [node] },
+                        RICHTEXT_OPTION
+                      )}
+                      {index + 1 === adInsertAfter && <AdSenseAd />}
+                    </Fragment>
+                  ))}
                 </div>
               </div>
               <div className="socialStyleController">

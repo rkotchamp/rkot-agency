@@ -15,6 +15,7 @@ import ITSupport from "./Pages/ITSupport/ITSupport";
 import "./App.css";
 
 ReactGA.initialize("your GA measurement id");
+
 function App() {
   const { showNav } = useContext(NavShowContext);
 
@@ -39,6 +40,7 @@ function App() {
         <Route path="/about-us" element={<About />} />
         <Route path="/blogs" element={<BlogPage />} />
         <Route path="/blogs/:id" element={<BlogContent />} />
+        <Route path="/blog/:id" element={<BlogContent />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/it-support" element={<ITSupport />} />
         <Route path="*" element={<PageNotFound />} />
