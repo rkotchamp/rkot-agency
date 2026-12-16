@@ -1,4 +1,4 @@
-import { useState, useContext, useRef, useCallback } from "react";
+import { useState, useContext, useRef, useCallback, useEffect, Fragment } from "react";
 import prevBtn from "../../../assets/Images/prev.png";
 import nextBtn from "../../../assets/Images/next.png";
 import { Services } from "../../../serviceData.json";
@@ -18,7 +18,7 @@ const contactDetails = [
 
 function Contact() {
   const [activeTab, setActiveTab] = useState(0);
-  const { contactRef } = useContext(ScrollToContactContext);
+  const { contactRef, selectedPlan, clearPlan } = useContext(ScrollToContactContext);
   const formRef = useRef(null);
   const [formData, setFormData] = useState({
     FirstName: "",
@@ -34,6 +34,22 @@ function Contact() {
     KickDate: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  // After the loader: "success" or "error" shows a message card; null hides it
+  const [sendStatus, setSendStatus] = useState(null);
+  const [sentName, setSentName] = useState("");
+
+  // A plan clicked on the IT support page means they want IT support:
+  // tick that service for them (they can still untick it).
+  useEffect(() => {
+    if (!selectedPlan) return;
+    const itService = Services.find((s) => s.ServiceName.startsWith("IT Support"));
+    if (!itService) return;
+    setFormData((prev) =>
+      prev.Services.includes(itService.ServiceName)
+        ? prev
+        : { ...prev, Services: [...prev.Services, itService.ServiceName] }
+    );
+  }, [selectedPlan]);
   const [errorHandler, setErrorHandler] = useState(" ");
   const [isSelected, setIsSelected] = useState();
 
@@ -158,6 +174,7 @@ function Contact() {
     data.append("ProjectDescription", formData.ProjectDescription);
     data.append("AboutProject", formData.AboutProject);
     data.append("KickDate", formData.KickDate);
+    data.append("Plan", selectedPlan || ""); // blank if they didn't click a plan
 
     const Sheet_Url = import.meta.env.VITE_GOOGLE_KEY;
     try {
@@ -175,7 +192,14 @@ function Contact() {
       }
 
       const result = await response.json();
+      if (result && result.result === "error") {
+        throw new Error("The form script could not save the request");
+      }
 
+      setSentName(formData.FirstName.trim());
+      setSendStatus("success");
+      clearPlan();
+      setActiveTab(0);
       setFormData({
         FirstName: "",
         Surname: "",
@@ -191,17 +215,69 @@ function Contact() {
       });
     } catch (error) {
       console.error("Error submitting data:", error);
+      // keep what they typed so they can simply try again
+      setSendStatus("error");
     } finally {
       setIsSubmitted(false);
-      setActiveTab(0);
     }
   };
+
+  const closeSendStatus = () => setSendStatus(null);
 
   return (
     <div className="contact_container" ref={contactRef}>
       {isSubmitted && (
         <div className="loader-overlay">
           <Loader />
+        </div>
+      )}
+      {sendStatus && (
+        <div className="loader-overlay" onClick={closeSendStatus}>
+          <div
+            className={`sendStatus is-${sendStatus}`}
+            role="alertdialog"
+            aria-live="assertive"
+            aria-labelledby="sendStatusTitle"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sendStatus_icon" aria-hidden="true">
+              {sendStatus === "success" ? (
+                <svg viewBox="0 0 24 24">
+                  <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 6.5v7M12 17.5v.01" fill="none" strokeWidth="3" strokeLinecap="round" />
+                </svg>
+              )}
+            </div>
+            {sendStatus === "success" ? (
+              <>
+                <h3 id="sendStatusTitle">
+                  {sentName ? `Thanks, ${sentName}! ` : "Thank you! "}
+                  Your request has been sent.
+                </h3>
+                <p>
+                  A real person will get back to you soon. We've also emailed
+                  you a confirmation, so check your inbox.
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 id="sendStatusTitle">Sorry, your request didn't send.</h3>
+                <p>
+                  Your details are still in the form, so you can try again.
+                  If it keeps failing, give us a call.
+                </p>
+              </>
+            )}
+            <a href="tel:+40756432854" className="sendStatus_call">
+              Need us sooner? Call +40 756 432 854
+            </a>
+            <button type="button" className="sendStatus_btn" onClick={closeSendStatus}>
+              {sendStatus === "success" ? "Done" : "Try again"}
+            </button>
+          </div>
         </div>
       )}
       {/* Carousel space */}
@@ -222,10 +298,9 @@ function Contact() {
         <div className="indicator">
           {contactDetails.map((_, index) => {
             return (
-              <>
+              <Fragment key={index}>
                 <button
                   className={activeTab === index ? "circle" : "noCircle"}
-                  key={index}
                 ></button>
                 <button
                   className={
@@ -234,7 +309,7 @@ function Contact() {
                       : "straight_line"
                   }
                 ></button>
-              </>
+              </Fragment>
             );
           })}
         </div>

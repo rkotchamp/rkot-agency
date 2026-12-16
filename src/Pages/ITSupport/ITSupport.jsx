@@ -32,7 +32,7 @@ function AudienceSwitch({ audience, onChange, className = "" }) {
 
 function ITSupport() {
   const { hideNav, showNav } = useContext(NavShowContext);
-  const { scrollToContact } = useContext(ScrollToContactContext);
+  const { scrollToContact, setSelectedPlan } = useContext(ScrollToContactContext);
   const [searchParams, setSearchParams] = useSearchParams();
   const [annual, setAnnual] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
@@ -247,7 +247,18 @@ function ITSupport() {
                     ? "No setup fee"
                     : `$${plan.setup} one-time setup (waived on annual)`}
                 </p>
-                <button className="its_plan_btn" onClick={scrollToContact}>
+                <button
+                  className="its_plan_btn"
+                  onClick={() => {
+                    // remember which plan they picked so it goes with the form
+                    const price = annual
+                      ? `$${(plan.monthly * 10).toLocaleString()}/year`
+                      : `$${plan.monthly}/month`;
+                    const who = audience === "business" ? "Business" : "Home";
+                    setSelectedPlan(`${plan.name} (${who}) – ${price}`);
+                    scrollToContact();
+                  }}
+                >
                   Start with {plan.name}
                 </button>
               </div>

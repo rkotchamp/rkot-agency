@@ -1,6 +1,10 @@
 {
   "Services": [
     {
+      "ServiceName": "IT Support & Website Care",
+      "icon": "/images2/itSupport.png"
+    },
+    {
       "ServiceName": "Web Designer",
       "icon": "/images2/web.png"
     },
@@ -11,10 +15,6 @@
     {
       "ServiceName": "Digital Services",
       "icon": "/images2/digital.png"
-    },
-    {
-      "ServiceName": "IT Support & Website Care",
-      "icon": "/images2/itSupport.png"
     }
   ]
 }

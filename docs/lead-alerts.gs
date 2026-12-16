@@ -39,6 +39,7 @@ function sendTelegramAlert_(p) {
     "<b>Email:</b> " + esc_(p.Email || "-"),
     "<b>Needs:</b> " + esc_(p.Services || "-"),
   ];
+  if (p.Plan) lines.push("<b>Plan picked:</b> " + esc_(p.Plan));
   if (p.ProjectDescription) lines.push("", "<b>What's going on:</b> " + esc_(p.ProjectDescription));
   if (p.AboutProject) lines.push("<b>More details:</b> " + esc_(p.AboutProject));
   if (p.KickDate) lines.push("<b>When:</b> " + esc_(p.KickDate));
@@ -65,6 +66,7 @@ function emailOwner_(p) {
     "Phone: " + (p.PhoneNumber || "-"),
     "Email: " + (p.Email || "-"),
     "Needs: " + (p.Services || "-"),
+    "Plan picked: " + (p.Plan || "None (didn't click a plan)"),
     "What's going on: " + (p.ProjectDescription || "-"),
     "More details: " + (p.AboutProject || "-"),
     "When: " + (p.KickDate || "-"),
@@ -73,7 +75,7 @@ function emailOwner_(p) {
   MailApp.sendEmail({
     to: me,
     replyTo: isEmail_(p.Email) ? p.Email : me, // hit Reply to answer the customer directly
-    subject: "🔔 New lead: " + fullName_(p) + " (" + (p.Services || "enquiry") + ")",
+    subject: "🔔 New lead: " + fullName_(p) + " (" + (p.Plan ? p.Plan.split(" – ")[0] : p.Services || "enquiry") + ")",
     body: body,
   });
 }
@@ -120,6 +122,7 @@ function testLeadAlert() {
     PhoneNumber: "+1 214 555 0100",
     Email: "", // left blank so no customer email goes out during the test
     Services: "IT Support & Website Care",
+    Plan: "Home Care (Home) – $39/month",
     ProjectDescription: "This is a test alert",
   });
 }
